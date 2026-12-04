@@ -2087,7 +2087,10 @@
   box-shadow: 0 0 0 2em rgba(214, 162, 58, 0.35);
 }
 .cvw-sort__card.is-right {
-  border-color: var(--acc);
+  /* nhóm 04/12: đúng chỗ hiện xanh (xanh lá dịu hợp màu giấy), sai hiện đỏ → liếc qua là phân biệt */
+  border-color: #6f8a5c;
+  border-width: 1.6em;
+  background: #eef3e3;
 }
 .cvw-sort__card.is-wrong {
   border-color: #a8382b;
@@ -2118,7 +2121,7 @@
   color: #6b5236;
 }
 .cvw-sort__card.is-right .cvw-sort__pos {
-  background: var(--acc);
+  background: #5f7a4d;
   color: #fbf7ee;
 }
 .cvw-sort__ph {

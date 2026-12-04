@@ -25,13 +25,34 @@ const shuffle = (n, seed = 7) => {
   return a.every((v, i) => v === i) ? a.reverse() : a
 }
 
+// nhóm 04/12: "lần đầu ấn Kiểm tra phải thấy cả trắng cả đỏ" → thứ tự ban đầu (và mỗi lần Xáo lại) luôn có sẵn 2–3 thẻ đúng chỗ,
+// không bao giờ sai 8/8 và không bao giờ đúng hết. Vẫn cố định theo seed (ảnh thu nhỏ / trang soát luôn giống nhau).
+const mix = (n, seed = 7) => {
+  if (n < 4) return shuffle(n, seed)
+  const want = 2 + (seed % 2)
+  for (let k = 0; k < 40; k++) {
+    const a = shuffle(n, seed + k * 5)
+    let s = seed + k
+    const hit = () => a.filter((v, i) => v === i).length
+    for (let guard = 0; guard < 60 && hit() < want; guard++) {
+      s = (s * 9301 + 49297) % 233280
+      const i = Math.floor((s / 233280) * n)
+      const j = a.indexOf(i)
+      if (a[i] !== i) [a[i], a[j]] = [a[j], a[i]]
+    }
+    const h = hit()
+    if (h >= 2 && h <= 3 && !a.every((v, i) => v === i)) return a
+  }
+  return shuffle(n, seed)
+}
+
 export default function SortWidget({ el, interactive }) {
   const lang = useCanvasLang() === 'ja' ? 'ja' : 'vi'
   const li = lang === 'ja' ? 1 : 0
   const t = T[lang]
   const steps = el.steps || []
   const n = steps.length
-  const [order, setOrder] = useState(() => shuffle(n))
+  const [order, setOrder] = useState(() => mix(n))
   const [drag, setDrag] = useState(null) // { from, y0, dy, moved }
   const [sel, setSel] = useState(null)
   const [checked, setChecked] = useState(false)
@@ -96,7 +117,7 @@ export default function SortWidget({ el, interactive }) {
   const again = () => {
     const s = seed + 11
     setSeed(s)
-    setOrder(shuffle(n, s))
+    setOrder(mix(n, s))
     setChecked(false)
     setSel(null)
     setTab(el.set, 0)
