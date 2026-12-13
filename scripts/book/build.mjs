@@ -4208,7 +4208,7 @@ let stripRight = null
     {
       const q = p2
       let y = BOT - APX
-      mark(1, ap.title, q, '—')
+      // Zalo nhóm 13/12 21:19: "bỏ giúp chị phần phụ lục từ vựng ở mục lục nhé" → không mark() vào mục lục
       q.add(HL(q.x0, y, q.cw, C.line, 0.8))
       y += 22
       q.add(T(q.x0, y, q.cw, apTH, ap.title, { ...apT, color: C.title, name: 'Tên phụ lục' }))
