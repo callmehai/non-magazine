@@ -820,7 +820,8 @@ const SHEET_JA = {
   "Năm 2025, các nghệ nhân tiêu biểu toàn quốc dự Lễ báo công dâng Bác — nguồn: Maries": [null, "Maries", null], // 73
   "Một phần giấy khen, bằng khen nghệ nhân Tạ Thu Hương đã nhận": [null, "グループ撮影", null], // 83
   // Doc "sửa thêm 2" mục 5 (27/11): chú thích theo nhóm; tên thống nhất タ・トゥ・フオン như 20 chỗ khác (anh Hải chốt 27/11)
-  "Nghệ nhân Tạ Thu Hương (áo đỏ) cùng các bạn trẻ tại cơ sở nón của bà": ["タ・トゥ・フオン（Tạ Thu Hương）氏とグループメンバーの記念写真", "グループ撮影", "nhóm tác giả"],
+  // Zalo 13/12 (nhóm): "Ảnh 112 xóa giúp chị tên tiếng Việt bà Tạ Thu Hương nhó" → bỏ （Tạ Thu Hương）
+  "Nghệ nhân Tạ Thu Hương (áo đỏ) cùng các bạn trẻ tại cơ sở nón của bà": ["タ・トゥ・フオン氏とグループメンバーの記念写真", "グループ撮影", "nhóm tác giả"],
   "Nón lá vẽ cờ đỏ sao vàng, nón lụa và nón vẽ hoa ở một cơ sở làng Chuông": [null, "グループ撮影", null], // 84
   "Trải nghiệm vẽ trên nón lá ở làng Chuông": ["チュオン村でのノンラーの絵付け体験", "グループ撮影", null], // 87
   "Du khách trải nghiệm vẽ nón ở làng Chuông": [null, "グループ撮影", null], // 91
@@ -3710,7 +3711,7 @@ let stripRight = null
   // soát đọc lần đầu 05/11 (tr. 96–97): bà Hương theo khuôn thẻ chung (chân dung nhỏ cạnh tiểu sử, câu trích, ảnh lấp
   // trang sau) → gần nửa cặp trang trống + hai cành tre giống hệt nhau. Cặp trang riêng: trái = ảnh 103 lớn rộng hết
   // khối, tên + tiểu sử dưới; phải = ảnh 104 lớn, câu trích của bà ngay dưới. Ông Tuy giữ khuôn thẻ.
-  const HUONG_GROUP = ['Nghệ nhân Tạ Thu Hương (áo đỏ) cùng các bạn trẻ tại cơ sở nón của bà', 'タ・トゥ・フオン（Tạ Thu Hương）氏とグループメンバーの記念写真']
+  const HUONG_GROUP = ['Nghệ nhân Tạ Thu Hương (áo đỏ) cùng các bạn trẻ tại cơ sở nón của bà', 'タ・トゥ・フオン氏とグループメンバーの記念写真']
   const huongAt = g2.people.findIndex(([name]) => /Hương/.test(name[0]))
   const huongSpread = () => {
     const [[name, role, bio], img] = [g2.people[huongAt], ar.image[huongAt]]
@@ -4120,7 +4121,8 @@ let stripRight = null
     f.unit()
     const p = f.p
     const p2 = f.page()
-    const y0 = sectionHead(p, TOP, null, ['Nguồn ảnh', '画像の出典'], ['Ghi công hình ảnh', '画像と資料の提供'])
+    // Zalo 13/12 (nhóm, tr. 126): "sửa giúp c 画像－→画" · "Trên dưới đều sửa em nhé" (tiêu đề + dòng dẫn)
+    const y0 = sectionHead(p, TOP, null, ['Nguồn ảnh', '画の出典'], ['Ghi công hình ảnh', '画と資料の提供'])
     const lw = 150
     const dw = p.cw - lw - 14
     const pA = p
@@ -4182,15 +4184,17 @@ let stripRight = null
     }
     // Phụ lục 付録：用語集 (Bản sửa lần 5, Doc 11/12: "Phụ lục: → gán sau trang nguồn ảnh (kèm câu chú thích bên dưới + link)";
     // Zalo 11/12: "chỉ cần chú thích + gán link · k cần gen nd trong link từ vựng") → khối cuối trang nguồn ảnh bên phải, ngay
-    // sau bảng: tiêu đề, đoạn chú thích nguyên văn nhóm, ảnh trang đầu file PDF (khung giấy) + nút 用語集.pdf; bấm ảnh hay nút
+    // sau bảng: tiêu đề, đoạn chú thích nguyên văn nhóm, bìa 用語集 (khung giấy) + nút 用語集.pdf; bấm ảnh hay nút
     // đều mở file PDF trên Drive (link nhóm gắn, ai cũng xem được). Không chép nội dung bảng thuật ngữ vào sách.
     // (soát độc lập 13/12: để Phụ lục một trang riêng thì sách lẻ trang → chèn trang ảnh độn, và nửa dưới tr. nguồn ảnh bên
     // phải trống ~220pt; đặt vào chỗ trống đó thì hết cả hai, sách giữ 130 trang như bản 28/11)
     const ap = e.appendix
     const apT = { font: F.head, size: 19, lh: 1.25, jaSize: 19, jaFont: F.jaHead }
     const apL = { size: 12.5, lh: 1.75, jaSize: 13, jaFont: F.jaBody }
-    const apW = 132 // ảnh trang đầu PDF (pdftoppm, cắt tiêu đề + 10 dòng đầu, mờ dần ở đáy): 1513 × 1312
-    const apH = r1(apW * (1312 / 1513))
+    // Zalo nhóm 13/12: "nếu đc cap giúp c thay thế cái bìa nhó, chứ k cap ảnh pdf nhoa" → bìa riêng cho 用語集 (scripts/book/covers/yougo-cover.html,
+    // chụp DPR 2: 1200 × 1696, khổ A4 dọc)
+    const apW = 120
+    const apH = r1(apW * (1696 / 1200))
     const apTW = p2.cw - apW - 20
     const apTH = hT(ap.title, p2.cw, { ...apT, name: 'Tên phụ lục' })
     const apLH = hT(ap.lead, apTW, { ...apL, name: 'Phụ lục' })
@@ -4212,7 +4216,7 @@ let stripRight = null
       const link = { link: ap.url, alt: ['Mở Bảng thuật ngữ (PDF)', '用語集（PDF）を開く'] }
       q.add(
         RECT(q.x0 + 4, y + 5, apW, apH, C.line, { radius: 2, opacity: 0.55, name: 'Bóng giấy' }),
-        IMG0(q.x0, y, apW, apH, ['Phụ lục: trang đầu Bảng thuật ngữ (PDF)', '付録：用語集（PDF）の1ページ目'], { src: 'assets/book/appendix/yougo-p1.webp', fit: 'cover', pos: '50% 0%', name: 'Ảnh Phụ lục' }),
+        IMG0(q.x0, y, apW, apH, ['Phụ lục: bìa Bảng thuật ngữ (PDF)', '付録：用語集（PDF）の表紙'], { src: 'assets/book/appendix/yougo-cover.webp', fit: 'cover', name: 'Ảnh Phụ lục' }),
         // lớp bấm phủ trọn ảnh (bấm chỗ nào trên ảnh cũng mở PDF)
         { ...T(q.x0, y, apW, apH, [' ', ' '], { size: 10, lh: 1, name: 'Mở Phụ lục', linkStyle: 'cover', ...link }), h: apH },
         T(q.x0 + apW + 20, y, apTW, apLH, ap.lead, { ...apL, align: 'justify', color: C.ink2, name: 'Phụ lục' }),

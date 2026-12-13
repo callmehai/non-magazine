@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Bìa Phụ lục 付録：用語集 (Zalo nhóm 13/12: "nếu đc cap giúp c thay thế cái bìa nhó, chứ k cap ảnh pdf nhoa"; chốt "thế cx đc e nhé").
+     Dựng bằng font + hoạ tiết sẵn có của sách; chụp #c ở DPR 2 → public/assets/book/appendix/yougo-cover.webp.
+     Mở thẳng file này trong Chrome (file://) -->
+<html lang="ja"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&family=Noto+Serif+JP:wght@400;500&family=Playfair+Display:wght@400;500&display=swap">
+<style>
+  html, body { margin: 0; background: #555; }
+  #c { position: relative; width: 600px; height: 848px; overflow: hidden; margin: 20px;
+       background: #f7f0e1 url(../../../public/assets/book/paper/giay.webp) center / cover; font-family: 'Noto Serif JP', serif; color: #2b2118; }
+  .frame { position: absolute; inset: 22px; border: 1.2px solid #c4a467; }
+  .frame::after { content: ''; position: absolute; inset: 6px; border: .6px solid #d9c9a8; }
+  .rings { position: absolute; left: 50%; top: 337px; width: 470px; height: 470px; transform: translate(-50%, -50%); opacity: .5; }
+  .kick { position: absolute; top: 92px; width: 100%; text-align: center; font: 600 15px 'Shippori Mincho', serif; letter-spacing: .42em; color: #7a5a28; }
+  .seal { position: absolute; top: 58px; right: 64px; width: 46px; height: 74px; background: #a3342b; color: #fbf4e6; border-radius: 3px;
+          writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; font: 600 21px 'Shippori Mincho', serif; letter-spacing: .15em;
+          box-shadow: inset 0 0 0 3px #a3342b, inset 0 0 0 4px #f3dcc9; }
+  .title { position: absolute; top: 210px; width: 100%; text-align: center; font: 600 112px/1 'Shippori Mincho', serif; letter-spacing: .14em; text-indent: .14em; color: #553d27; }
+  .latin { position: absolute; top: 352px; width: 100%; text-align: center; font: 500 14px 'Playfair Display', serif; letter-spacing: .42em; text-indent: .42em; color: #7a5a28; }
+  .rule { position: absolute; top: 396px; left: 50%; width: 56px; height: 1.5px; background: #b08a4a; transform: translateX(-50%); }
+  .desc { position: absolute; top: 420px; width: 100%; text-align: center; font: 400 15.5px/2 'Noto Serif JP', serif; color: #5d4c3c; letter-spacing: .06em; }
+  .non { position: absolute; left: 50%; bottom: 96px; width: 330px; transform: translateX(-50%); opacity: .9; }
+  .foot { position: absolute; bottom: 52px; width: 100%; text-align: center; font: 400 11.5px 'Noto Serif JP', serif; letter-spacing: .12em; color: #6b5844; }
+</style></head><body>
+<div id="c">
+  <img class="rings" src="../../../public/assets/book/deco/vong-non-gold.svg" alt="">
+  <div class="frame"></div>
+  <div class="kick">チュオン村のノンラー</div>
+  <div class="seal">付録</div>
+  <div class="title">用語集</div>
+  <div class="latin">BẢNG THUẬT NGỮ</div>
+  <div class="rule"></div>
+  <!-- Zalo 13/12 (nhóm): "xóa bỏ chữ đoạn này em nehs" (đoạn mô tả dưới vạch) · "còn lại ok rồi" -->
+  <img class="non" src="../../../public/assets/book/deco/bia-non.svg" alt="">
+  <div class="foot">FPT大学ハノイ校 日本語学科　卒業プロジェクト・2026年</div>
+</div>
+</body></html>
