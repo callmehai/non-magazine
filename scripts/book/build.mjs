@@ -91,12 +91,13 @@ let measureMiss = 0
 const TODO = process.env.MEASURE_ALL ? new Map() : null
 function todo(pair, w, o, size, jaSize, lh) {
   if (!TODO || !w) return
-  const el = { type: 'text', text: pair[0] ?? '', ja: pair[1] ?? '', w, size, jaSize, lineHeight: lh, paraGap: o.paraGap ?? 0, font: o.font ?? F.body, weight: o.weight ?? 400, tracking: o.tracking ?? 0, ...(o.jaFont ? { jaFont: o.jaFont } : {}) }
+  const el = { type: 'text', text: pair[0] ?? '', ja: pair[1] ?? '', w, size, jaSize, lineHeight: lh, paraGap: o.paraGap ?? 0, font: o.font ?? F.body, weight: o.weight ?? 400, tracking: o.tracking ?? 0, ...(o.jaFont ? { jaFont: o.jaFont } : {}), ...(o.name ? { name: o.name } : {}) }
   TODO.set(measureKey({ text: el.text, ja: el.ja, w, size, jaSize, lh, paraGap: el.paraGap, font: el.font, weight: el.weight, tracking: el.tracking }), el)
 }
 if (TODO) process.on('exit', () => fs.writeFileSync(path.join(here, 'out', 'measure-todo.json'), JSON.stringify({ pages: [{ elements: [...TODO.values()] }] })))
 function textH(pair, w, o = {}) {
-  if (pair[1]) pair = [pair[0], jaFix(pair[1])]
+  // T() không jaFix mục tài liệu; o.jaDone: chữ đã qua T() (jaFix không chạy lại được nhiều lần) → khoá đo phải giống chữ in ra
+  if (pair[1] && o.name !== 'Tài liệu' && !o.jaDone) pair = [pair[0], jaFix(pair[1])]
   const size = o.size ?? BODY.size
   const lh = o.lh ?? BODY.lh
   const jaSize = o.jaSize ?? size
@@ -117,11 +118,13 @@ function textH(pair, w, o = {}) {
 
 /** chiều cao chữ của MỘT thứ tiếng (k = 0 tiếng Việt, 1 tiếng Nhật): lấy số đo thật của cả cặp nếu có */
 function textH1(pair, w, o, k) {
-  if (pair[1]) pair = [pair[0], jaFix(pair[1])]
+  if (pair[1] && o.name !== 'Tài liệu' && !o.jaDone) pair = [pair[0], jaFix(pair[1])]
   const size = o.size ?? BODY.size
   const m = MEASURED[measureKey({ text: pair[0], ja: pair[1], w, size, jaSize: o.jaSize ?? size, lh: o.lh ?? BODY.lh, paraGap: o.paraGap ?? 0, font: o.font ?? F.body, weight: o.weight ?? 400, tracking: o.tracking ?? 0 })]
-  if (m) return Math.ceil(m[k] + 2)
+  // MEASURE_NAMES=Tài liệu,Ảnh (cùng MEASURE_ALL=1): đưa cả khối đã có số đo của các tên này vào danh sách đo lại (đổi cách đo)
+  if (m && !(TODO && process.env.MEASURE_NAMES?.split(',').includes(o.name))) return Math.ceil(m[k] + 2)
   todo(pair, w, o, size, o.jaSize ?? size, o.lh ?? BODY.lh)
+  if (m) return Math.ceil(m[k] + 2)
   return textH(k ? ['', pair[1]] : [pair[0], null], w, o)
 }
 
@@ -163,15 +166,17 @@ function T(x, y, w, h, pair, o = {}) {
   // ngắt sau "・" giữa hai chữ katakana
   const ja0b = ja1 == null ? ja1 : (o.name === 'Tài liệu' ? String(ja1) : jaPaper(String(ja1))).replace(/年(?=[前生])/g, '年\u2060').replace(/撮影/g, '撮\u2060影').replace(/(\d)(?=[日月])/g, '$1\u2060').replace(/[ァ-ヶー]+(?:・[ァ-ヶー]+)+/g, jaNameJoin)
   const ja = o.name === 'Tài liệu' ? ja0b : jaFix(ja0b)
-  // khung đặt cao cố định mà chữ cần nhiều chỗ hơn → nới ra
-  if (h != null) h = Math.max(h, textH([vi, ja], w, o))
+  // khung đặt cao cố định mà chữ cần nhiều chỗ hơn → nới ra. o.jaH: khung cao theo bản Nhật (web chỉ còn tiếng Nhật từ 25/11) —
+  // trang tài liệu / nguồn ảnh: bản Việt (ẩn) dài hơn làm hở một dòng trống dưới mục (Bản sửa lần 5: "chỗ giãn nhiều, chỗ giãn ít")
+  const hOf = () => (o.jaH && ja ? textH1([vi, ja], w, { ...o, jaDone: true }, 1) : textH([vi, ja], w, o))
+  if (h != null) h = Math.max(h, hOf())
   const el = {
     id: id(),
     type: 'text',
     x: r1(x),
     y: r1(y),
     w: r1(w),
-    h: r1(h ?? textH([vi, ja], w, o)),
+    h: r1(h ?? hOf()),
     rot: 0,
     text: vi,
     font: o.font ?? F.body,
@@ -196,6 +201,8 @@ function T(x, y, w, h, pair, o = {}) {
   if (FILL_LEADING.has(el.name) && el.h >= el.size * el.lineHeight * 3) el.fillLeading = true
   return el
 }
+/** chiều cao (pt) của khối chữ đúng như T() dựng (chữ đã qua mọi bước sửa của T → đúng khoá số đo) */
+const hT = (pair, w, o) => T(0, 0, w, null, pair, o).h
 const FILL_LEADING = new Set(['Đoạn văn', 'Mô tả', 'Tiểu sử', 'Ghi chú', 'Mô tả lớp', 'Đoạn dẫn'])
 // tâm khung theo ảnh (khóa = chú thích tiếng Việt); ảnh có người không ghi ở đây thì tự canh theo khuôn mặt (faces.json)
 const POS = {
@@ -3976,15 +3983,18 @@ let stripRight = null
     const nw = plainRefs ? 0 : 36
     // Zalo 27/11 "đừng tách giãn": mục có đường dẫn dài ([3], [10], [39]) bản Việt (Be Vietnam Pro rộng hơn) xuống thêm một dòng
     // → khung cao theo bản Việt, bản Nhật hở một dòng trống. Bản Việt của riêng mục đó nhỏ chữ dần tới khi không cao hơn bản Nhật
-    let ro = { size: 12, lh: 1.4, jaSize: 12 }
+    // Bản sửa lần 5 (Doc 11/12): "Điều chỉnh lại font nguồn tham khảo + ảnh cho khớp với toàn bài" → chữ Nhật Mincho (Noto Serif JP)
+    // như thân bài / chú thích ảnh (trước: Noto Sans JP). jaFont nằm trong tuỳ chọn đo để trang đo chữ đo đúng font
+    let ro = { size: 12, lh: 1.4, jaSize: 12, jaFont: F.jaBody }
     for (const s of [11.5, 11, 10.5]) {
       if (textH1(body, CW - nw, ro, 0) <= textH1(body, CW - nw, ro, 1) + 2) break
       ro = { ...ro, size: s }
     }
-    const h1 = textH(body, CW - nw, ro)
+    // chiều cao lấy từ chính khối chữ T() dựng (đúng chữ in ra → đúng khoá số đo; bản Nhật)
+    const h1 = hT(body, CW - nw, { ...ro, name: 'Tài liệu', jaH: true })
     f.place(h1, (p, y) => {
-      if (!plainRefs) p.add(T(p.x0, y, nw - 6, 18, [`[${refNo}]`, `[${refNo}]`], { size: 12, lh: 1.4, jaSize: 12, color: C.ink2, align: 'right', jaFont: F.jaSans, name: 'Số tài liệu' }))
-      p.add(T(p.x0 + nw, y, CW - nw, h1, body, { ...ro, color: C.ink, jaFont: F.jaSans, name: 'Tài liệu', ...lk }))
+      if (!plainRefs) p.add(T(p.x0, y, nw - 6, 18, [`[${refNo}]`, `[${refNo}]`], { size: 12, lh: 1.4, jaSize: 12, color: C.ink2, align: 'right', jaFont: F.jaBody, name: 'Số tài liệu' }))
+      p.add(T(p.x0 + nw, y, CW - nw, h1, body, { ...ro, color: C.ink, jaFont: F.jaBody, name: 'Tài liệu', jaH: true, ...lk }))
     }, 4) // (Bản sửa lần 5: 42 mục IEEE, cách 33pt: 45 mục (42 + 3 từ điển) tr.122–128, Nguồn ảnh vẫn là trang phải) (Bản sửa lần 4: 12 → 17pt để trang tài liệu cuối không còn một mục lẻ) cách 12pt: 85 mục kéo đủ tr. 122–128 → trang Nguồn ảnh là trang phải (cách 10pt: hết ở 127, tr. 129 thành trang trống)
   }
   const refP0 = pages.length - 1
@@ -4115,23 +4125,23 @@ let stripRight = null
     const dw = p.cw - lw - 14
     const pA = p
     const layout = (size, draw) => {
-      const o = { size, lh: 1.4, jaSize: size }
+      const o = { size, lh: 1.4, jaSize: size, jaFont: F.jaBody } // Bản sửa lần 5 (11/12): Mincho như thân bài
       // Zalo 28/11: "in đậm nhiều quá, tên báo còn to hơn cả tên topic" → tên nguồn chữ thường, nhỏ hơn chữ mô tả nửa cỡ
       const so = { ...o, size: size - 0.5, jaSize: size - 0.5 }
       let pg = pA
       let y = y0 - 6
-      const nh = textH(note, pA.cw, o)
-      if (draw) pA.add(T(pA.x0, y, pA.cw, nh, note, { ...o, italic: true, color: C.muted, jaFont: F.jaSans, name: 'Ghi chú' }))
+      const nh = hT(note, pA.cw, { ...o, italic: true, name: 'Ghi chú', jaH: true })
+      if (draw) pA.add(T(pA.x0, y, pA.cw, nh, note, { ...o, italic: true, color: C.muted, jaFont: F.jaBody, name: 'Ghi chú', jaH: true }))
       y += nh + 10
       const jp = (pr) => [pr[0], pr[1] && jaPaper(pr[1])]
       // một dòng nguồn: cột chữ, chiều cao từng ô, chiều cao cả dòng
       const rowOf = (r) => {
         const cols = r.items.length > 1 && !r.oneCol ? 2 : 1
         const cw = cols === 1 ? [dw] : [r1((dw - 6) * 0.44), r1((dw - 6) * 0.56)]
-        const hs = r.items.map((it, k) => textH(jp(it.t), cw[k % cols], o))
+        const hs = r.items.map((it, k) => hT(jp(it.t), cw[k % cols], { ...o, name: 'Ảnh', jaH: true }))
         const rowsH = []
         for (let k = 0; k < hs.length; k += cols) rowsH.push(Math.max(...hs.slice(k, k + cols)))
-        return { cols, cw, hs, rowsH, h: Math.max(textH(jp(r[0]), lw, so), rowsH.reduce((x, z) => x + z, 0)) }
+        return { cols, cw, hs, rowsH, h: Math.max(hT(jp(r[0]), lw, { ...so, name: 'Nguồn', jaH: true }), rowsH.reduce((x, z) => x + z, 0)) }
       }
       // sang trang phải khi dòng không vừa (nhãn nhóm đi cùng dòng đầu của nhóm, không đứng lẻ cuối trang trái)
       const fit = (h) => {
@@ -4155,12 +4165,12 @@ let stripRight = null
           const p = pg
           if (draw) {
             if (i && !moved) p.add(HL(p.x0, y - 1.5, p.cw, C.line, 0.4))
-            p.add(T(p.x0, y, lw, h, src, { ...so, color: C.ink, jaFont: F.jaSans, name: 'Nguồn' }))
+            p.add(T(p.x0, y, lw, h, src, { ...so, color: C.ink, jaFont: F.jaBody, name: 'Nguồn', jaH: true }))
             let yy = y
             r.items.forEach((it, k) => {
               const c = k % cols
               const lk = it.url ? { link: it.url, linkStyle: 'src', alt: ['Mở bài gốc', '元の記事を開く'] } : {}
-              p.add({ ...T(p.x0 + lw + 14 + (c ? cw[0] + 6 : 0), yy, cw[c], hs[k], it.t, { ...o, color: C.ink2 /* Zalo 27/11: ô có link không tô màu riêng */, jaFont: F.jaSans, name: 'Ảnh', ...lk }), srcKey: typeof key === 'string' ? key : undefined, ...(it.cap ? { srcCap: it.cap } : {}) })
+              p.add({ ...T(p.x0 + lw + 14 + (c ? cw[0] + 6 : 0), yy, cw[c], hs[k], it.t, { ...o, color: C.ink2 /* Zalo 27/11: ô có link không tô màu riêng */, jaFont: F.jaBody, name: 'Ảnh', jaH: true, ...lk }), srcKey: typeof key === 'string' ? key : undefined, ...(it.cap ? { srcCap: it.cap } : {}) })
               if (c === cols - 1 || k === r.items.length - 1) yy += rowsH[Math.floor(k / cols)]
             })
           }
@@ -4170,10 +4180,46 @@ let stripRight = null
       }
       return y
     }
-    // cỡ chữ lớn nhất (14pt trở xuống) mà cả bảng vừa hai trang
+    // Phụ lục 付録：用語集 (Bản sửa lần 5, Doc 11/12: "Phụ lục: → gán sau trang nguồn ảnh (kèm câu chú thích bên dưới + link)";
+    // Zalo 11/12: "chỉ cần chú thích + gán link · k cần gen nd trong link từ vựng") → khối cuối trang nguồn ảnh bên phải, ngay
+    // sau bảng: tiêu đề, đoạn chú thích nguyên văn nhóm, ảnh trang đầu file PDF (khung giấy) + nút 用語集.pdf; bấm ảnh hay nút
+    // đều mở file PDF trên Drive (link nhóm gắn, ai cũng xem được). Không chép nội dung bảng thuật ngữ vào sách.
+    // (soát độc lập 13/12: để Phụ lục một trang riêng thì sách lẻ trang → chèn trang ảnh độn, và nửa dưới tr. nguồn ảnh bên
+    // phải trống ~220pt; đặt vào chỗ trống đó thì hết cả hai, sách giữ 130 trang như bản 28/11)
+    const ap = e.appendix
+    const apT = { font: F.head, size: 19, lh: 1.25, jaSize: 19, jaFont: F.jaHead }
+    const apL = { size: 12.5, lh: 1.75, jaSize: 13, jaFont: F.jaBody }
+    const apW = 132 // ảnh trang đầu PDF (pdftoppm, cắt tiêu đề + 10 dòng đầu, mờ dần ở đáy): 1513 × 1312
+    const apH = r1(apW * (1312 / 1513))
+    const apTW = p2.cw - apW - 20
+    const apTH = hT(ap.title, p2.cw, { ...apT, name: 'Tên phụ lục' })
+    const apLH = hT(ap.lead, apTW, { ...apL, name: 'Phụ lục' })
+    const apBH = 32
+    const apBody = Math.max(apH + 6, apLH + 10 + apBH)
+    const APX = 22 + apTH + 12 + apBody
+    // cỡ chữ lớn nhất (14pt trở xuống) mà cả bảng vừa hai trang, chừa đáy trang phải cho khối Phụ lục
     let size = 14
-    while (size > 9 && layout(size, false) > BOT - 6) size -= 0.25
-    f.y = layout(size, true)
+    while (size > 9 && layout(size, false) > BOT - 6 - APX) size -= 0.25
+    layout(size, true)
+    {
+      const q = p2
+      let y = BOT - APX
+      mark(1, ap.title, q, '—')
+      q.add(HL(q.x0, y, q.cw, C.line, 0.8))
+      y += 22
+      q.add(T(q.x0, y, q.cw, apTH, ap.title, { ...apT, color: C.title, name: 'Tên phụ lục' }))
+      y += apTH + 12
+      const link = { link: ap.url, alt: ['Mở Bảng thuật ngữ (PDF)', '用語集（PDF）を開く'] }
+      q.add(
+        RECT(q.x0 + 4, y + 5, apW, apH, C.line, { radius: 2, opacity: 0.55, name: 'Bóng giấy' }),
+        IMG0(q.x0, y, apW, apH, ['Phụ lục: trang đầu Bảng thuật ngữ (PDF)', '付録：用語集（PDF）の1ページ目'], { src: 'assets/book/appendix/yougo-p1.webp', fit: 'cover', pos: '50% 0%', name: 'Ảnh Phụ lục' }),
+        // lớp bấm phủ trọn ảnh (bấm chỗ nào trên ảnh cũng mở PDF)
+        { ...T(q.x0, y, apW, apH, [' ', ' '], { size: 10, lh: 1, name: 'Mở Phụ lục', linkStyle: 'cover', ...link }), h: apH },
+        T(q.x0 + apW + 20, y, apTW, apLH, ap.lead, { ...apL, align: 'justify', color: C.ink2, name: 'Phụ lục' }),
+        T(q.x0 + apW + 20, y + apLH + 10, 200, apBH, ap.file, { size: 13.5, weight: 600, lh: 1.2, align: 'center', color: '#fbf4e6', jaFont: F.jaSans, name: 'Nút Phụ lục', linkStyle: 'cta', ...link })
+      )
+    }
+    f.y = BOT
     p.fixed = true
     p2.fixed = true
     f.end()

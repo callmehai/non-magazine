@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ParaText, textStyle } from '../canvas/CanvasPage.jsx'
+import { ParaText, hasShortLine, textStyle } from '../canvas/CanvasPage.jsx'
 import { ensureFont, ensureFontsFor } from '../canvas/fonts.js'
 import { fontOf } from '../canvas/lang.js'
 import { measureKey } from '../../scripts/book/measureKey.mjs'
@@ -53,7 +53,7 @@ export default function MeasureSheet() {
       const out = {}
       for (const { el, k } of items) {
         const v = heightOf(`m-${k}-vi`)
-        const j = el.ja ? heightOf(`m-${k}-ja`) : 0
+        const j = el.ja ? (ORPHAN_FIT.has(el.name) ? orphanHeightOf(`m-${k}-ja`) : heightOf(`m-${k}-ja`)) : 0
         out[k] = [v, j]
         // builder có chỗ ước lượng tiêu đề không kèm độ đậm / giãn chữ → lưu thêm khoá thường (không ghi đè số đo đúng kiểu)
         for (const alt of [{ weight: 400 }, { tracking: 0 }, { weight: 400, tracking: 0 }]) {
@@ -104,6 +104,26 @@ function Block({ id, el, lang }) {
       </div>
     </div>
   )
+}
+
+// trang đọc khép chữ đoạn tiếng Nhật có dòng cuối 1–3 chữ (useOrphanFix: -0.03em / -0.06em) → đoạn có thể bớt một dòng.
+// Trang tài liệu tham khảo / nguồn ảnh (Bản sửa lần 5: "chỗ giãn nhiều quá, chỗ giãn ít quá"): đo y như sau khi khép, để
+// khung mục không cao hơn chữ một dòng. (Các khối khác giữ cách đo cũ: đổi cả sách cần soát lại toàn bộ dàn trang.)
+const ORPHAN_FIT = new Set(['Tài liệu', 'Nguồn', 'Ảnh'])
+function orphanHeightOf(id) {
+  const box = document.getElementById(id)?.firstChild
+  if (!box) return 0
+  for (const p of box.children) {
+    if (p.tagName !== 'P' || !hasShortLine(p)) continue
+    for (const ls of ['-0.03em', '-0.06em']) {
+      p.style.letterSpacing = ls
+      if (!hasShortLine(p)) break
+      p.style.letterSpacing = ''
+    }
+  }
+  const h = heightOf(id)
+  for (const p of box.children) p.style.letterSpacing = ''
+  return h
 }
 
 function heightOf(id) {

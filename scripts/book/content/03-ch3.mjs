@@ -317,4 +317,15 @@ export const ending = {
     // 55 mục, nguyên văn tab "Danh sách tài liệu tham khảo" của Doc (04/11/2026)
     items: refs,
   },
+  // Bản sửa lần 5 (Doc, nhóm 11/12): "Phụ lục: → gán sau trang nguồn ảnh (kèm câu chú thích bên dưới + link)"; Zalo 11/12:
+  // "Phần phụ lục thì em chỉ cần chú thích + gán link nhé · k cần gen nd trong link từ vựng đâu". Chữ Nhật nguyên văn Doc.
+  appendix: {
+    title: ['Phụ lục: Bảng thuật ngữ', '付録：用語集'],
+    lead: [
+      'Bảng thuật ngữ này không phải là sản phẩm chính của dự án mà chỉ là tài liệu tham khảo bổ sung. Bảng tổng hợp các thuật ngữ chuyên môn và thuật ngữ mang đặc trưng văn hóa xuất hiện trong cả ba phần, kèm cách đọc và nghĩa tiếng Việt của từng thuật ngữ. Bảng thuật ngữ có thể xem qua đường link dưới đây. Rất mong bảng thuật ngữ sẽ hữu ích với quý độc giả khi cần.',
+      '本用語集は本プロジェクトの主たる成果物ではなく、あくまで補足的な参考資料として作成したものです。全3パートに登場する専門用語や文化固有の用語をまとめ、各用語の読み方とベトナム語訳を併記しています。用語集は以下のリンクからご覧いただけます。必要に応じてご活用いただければ幸\u2060いです。',
+    ],
+    file: ['Bảng thuật ngữ (PDF)', '用語集.pdf'],
+    url: 'https://drive.google.com/file/d/1ikq4-aSjVnchxGHoFsyNG57linOMAn2i/view?usp=drivesdk',
+  },
 }

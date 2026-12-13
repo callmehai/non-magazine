@@ -436,7 +436,8 @@ function vnSplit(s, font) {
     // tr. 101 “2019 年 に は 、「 ハ ノ イ 市 職 人” vì cả “（Nghệ nhân Hà Nội）” xuống dòng)
     const pre = s.slice(last, m.index).match(/[（(「『]+$/)?.[0] ?? ''
     if (m.index - pre.length > last) out.push(s.slice(last, m.index - pre.length))
-    const suf = s.slice(m.index + m[0].length).match(/^(?:新聞|電子雑誌|氏)?[）)」』。、]*/)[0]
+    // dấu . , : ; ngay sau cụm cũng dính vào chữ cuối (Bản sửa lần 5, tr. 122 [6]: "…văn hoá" cuối dòng, ". Hà Nội" đầu dòng sau)
+    const suf = s.slice(m.index + m[0].length).match(/^(?:新聞|電子雑誌|氏)?[）)」』。、.,:;]*/)[0]
     const run = m[0]
     const a = run.indexOf(' ')
     const z = run.lastIndexOf(' ')
@@ -499,7 +500,7 @@ function vnFontFor(el) {
 // có dòng nào chỉ 1–2 chữ không (không tính phiên âm, khoảng trắng, ký tự nối từ) — đo trên chữ đã dàn thật.
 // Dòng cuối (chữ rơi lẻ) và cả dòng giữa đoạn: chú thích hẹp ngắt theo cụm từ, tên người không ngắt được → cụm "する"
 // đứng riêng một dòng (chú thích ảnh 59, soát độc lập 15/11)
-function hasShortLine(p) {
+export function hasShortLine(p) {
   const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT)
   const chars = []
   for (let n = w.nextNode(); n; n = w.nextNode()) {

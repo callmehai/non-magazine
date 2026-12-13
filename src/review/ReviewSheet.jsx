@@ -49,7 +49,10 @@ export default function ReviewSheet({ lang }) {
     let stop = false
     // chờ font + ảnh tải xong rồi mới đo
     const imgs = [...document.querySelectorAll('.rv img')]
-    Promise.all([document.fonts.ready, ...imgs.map((i) => (i.complete ? 0 : new Promise((r) => (i.onload = i.onerror = r))))]).then(() => {
+    // + chờ trang đọc khép chữ đoạn tiếng Nhật xong (useOrphanFix chạy ở khung hình sau khi font tải): đo sớm hơn thì báo nhầm
+    // "chữ tràn khung" ở ô một dòng nhờ khép chữ (trang nguồn ảnh)
+    const settle = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 600))))
+    Promise.all([document.fonts.ready, ...imgs.map((i) => (i.complete ? 0 : new Promise((r) => (i.onload = i.onerror = r))))]).then(settle).then(() => {
       if (stop) return
       const byPage = {}
       document.querySelectorAll('.rv-page[data-n]').forEach((node) => (byPage[node.dataset.n] = measurePage(node.querySelector('.cv-page'), PAGE_W, PAGE_H)))
