@@ -326,6 +326,8 @@ export const ending = {
       '本用語集は本プロジェクトの主たる成果物ではなく、あくまで補足的な参考資料として作成したものです。全3パートに登場する専門用語や文化固有の用語をまとめ、各用語の読み方とベトナム語訳を併記しています。用語集は以下のリンクからご覧いただけます。必要に応じてご活用いただければ幸\u2060いです。',
     ],
     file: ['Bảng thuật ngữ (PDF)', '用語集.pdf'],
-    url: 'https://drive.google.com/file/d/1ikq4-aSjVnchxGHoFsyNG57linOMAn2i/view?usp=drivesdk',
+    // Zalo nhóm 13/12 21:41: chốt bản kẻ cột (bản D, scripts/book/covers/make_yougo.py cot) → PDF đặt ngay trên site
+    // (trước: Drive 1ikq4-aSjVnchxGHoFsyNG57linOMAn2i, bản gốc của nhóm)
+    url: 'https://nonlalangchuong.com/assets/book/appendix/yougo.pdf',
   },
 }
