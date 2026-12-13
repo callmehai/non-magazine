@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>用語集</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Noto+Serif+JP:wght@400;500&family=Lora:wght@400;500&family=Playfair+Display:wght@400;500&display=swap">
+<style>
+  @page { size: A4; margin: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: 'Noto Serif JP', serif; color: #2b2118; background: #666; }
+  .page { position: relative; width: 210mm; height: 297mm; overflow: hidden; break-after: page; background: #f7f0e1 url(../../../public/assets/book/paper/giay.webp) center / cover; }
+  @media screen { .page { margin: 8mm auto; box-shadow: 0 2px 12px #0006; } }
+  .frame { position: absolute; inset: 9mm; border: .8pt solid #c4a467; }
+  .frame::after { content: ''; position: absolute; inset: 1.6mm; border: .4pt solid #d9c9a8; }
+  .tre { position: absolute; top: 0; width: 44mm; opacity: .85; }
+  .tre.l { left: 0; transform: scaleX(-1); }
+  .tre.r { right: 0; }
+  .content { position: absolute; top: 25mm; left: 20mm; right: 20mm; bottom: 22mm; }
+  .folio { position: absolute; bottom: 12.5mm; width: 100%; text-align: center; font: 9pt 'Lora', serif; color: #6b5844; letter-spacing: .1em; }
+  header { text-align: center; margin: 0 0 7mm; }
+  h1 { font: 600 30pt/1.15 'Shippori Mincho', serif; letter-spacing: .18em; text-indent: .18em; color: #553d27; margin: 0; }
+  .rule { width: 14mm; height: 1pt; background: #b08a4a; margin: 4mm auto 0; }
+  .part { display: flex; margin: 0 0 2.5mm; background: var(--tint); border-radius: 1.2mm; overflow: hidden; }
+  .part:not(:first-child) { margin-top: 7mm; }
+  .part .num { background: var(--acc); color: #fbf4e6; font: 600 11pt 'Shippori Mincho', serif; padding: 2.4mm 4mm; letter-spacing: .08em; white-space: nowrap; }
+  .part .name { font: 600 12pt 'Shippori Mincho', serif; color: #4a3523; padding: 2.4mm 4mm; letter-spacing: .04em; }
+  .row { display: grid; grid-template-columns: 14mm 32% 31% 1fr; align-items: center; border-bottom: .5pt solid #d9c9a8; font-size: 11pt; line-height: 1.5; }
+  .row > div { padding: 2.5mm 2.6mm; }
+  .row.odd { background: rgb(239 227 198 / .5); }
+  .th { background: var(--acc); color: #fbf4e6; border: 0; font: 600 10pt 'Shippori Mincho', serif; letter-spacing: .12em; border-radius: 1mm 1mm 0 0; }
+  .th > div { padding: 2mm 2.6mm; }
+  .n { text-align: center; color: #7a5a28; font-family: 'Lora', serif; }
+  .th .n { color: #fbf4e6; font-family: 'Shippori Mincho', serif; letter-spacing: 0; white-space: nowrap; padding-left: 0; padding-right: 0; }
+  .go { font-weight: 500; color: #3b2a1c; }
+  .yomi { color: #5d4c3c; }
+  .imi { font-family: 'Lora', 'Noto Serif JP', serif; color: #3b2a1c; }
+  /* Zalo nhóm 13/12 21:27 (ảnh hàng 順番 語彙 読み方 意味): "căn giữa các chữ này" · "cả 3 part nhả" */
+  .th > div { text-align: center; }
+  /* đường kẻ chia cột: ô giãn hết chiều cao hàng để vạch chạy liền từ trên xuống */
+  .row { align-items: stretch; }
+  .row > div { display: flex; align-items: center; }
+  .row > div + div { border-left: .5pt solid #d9c9a8; }
+  .th > div { justify-content: center; }
+  .th > div + div { border-left-color: rgb(251 244 230 / .45); }
+  .n { justify-content: center; }
+  #c { position: relative; width: 600px; height: 848px; overflow: hidden; margin: 20px;
+       background: #f7f0e1 url(../../../public/assets/book/paper/giay.webp) center / cover; font-family: 'Noto Serif JP', serif; color: #2b2118; }
+  #c .frame { position: absolute; inset: 22px; border: 1.2px solid #c4a467; }
+  #c .frame::after { content: ''; position: absolute; inset: 6px; border: .6px solid #d9c9a8; }
+  #c .rings { position: absolute; left: 50%; top: 337px; width: 470px; height: 470px; transform: translate(-50%, -50%); opacity: .5; }
+  #c .kick { position: absolute; top: 92px; width: 100%; text-align: center; font: 600 15px 'Shippori Mincho', serif; letter-spacing: .42em; color: #7a5a28; }
+  #c .seal { position: absolute; top: 58px; right: 64px; width: 46px; height: 74px; background: #a3342b; color: #fbf4e6; border-radius: 3px;
+          writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; font: 600 21px 'Shippori Mincho', serif; letter-spacing: .15em;
+          box-shadow: inset 0 0 0 3px #a3342b, inset 0 0 0 4px #f3dcc9; }
+  #c .title { position: absolute; top: 210px; width: 100%; text-align: center; font: 600 112px/1 'Shippori Mincho', serif; letter-spacing: .14em; text-indent: .14em; color: #553d27; }
+  #c .rule { position: absolute; top: 362px; left: 50%; width: 56px; height: 1.5px; background: #b08a4a; transform: translateX(-50%); }
+  #c .desc { position: absolute; top: 420px; width: 100%; text-align: center; font: 400 15.5px/2 'Noto Serif JP', serif; color: #5d4c3c; letter-spacing: .06em; }
+  #c .non { position: absolute; left: 50%; bottom: 122px; width: 290px; transform: translateX(-50%); opacity: .9; }
+  #c .logo { position: absolute; left: 50%; bottom: 76px; width: 112px; transform: translateX(-50%); }
+  #c .foot { position: absolute; bottom: 52px; width: 100%; text-align: center; font: 400 11.5px 'Noto Serif JP', serif; letter-spacing: .12em; color: #6b5844; }
+  #c { margin: 0; zoom: calc(793.7 / 600); }
+</style></head><body>
+<div class="page"><div id="c">
+  <img class="rings" src="../../../public/assets/book/deco/vong-non-gold.svg" alt="">
+  <div class="frame"></div>
+  <div class="kick">チュオン村のノンラー</div>
+  <div class="seal">付録</div>
+  <div class="title">用語集</div>
+  <!-- Zalo 13/12 21:28 (ảnh dòng BẢNG THUẬT NGỮ): "bỏ giúp c chữ này nhó" -->
+  <div class="rule"></div>
+  <!-- Zalo 13/12 (nhóm): "xóa bỏ chữ đoạn này em nehs" (đoạn mô tả dưới vạch) · "còn lại ok rồi" -->
+  <img class="non" src="../../../public/assets/book/deco/bia-non.svg" alt="">
+  <!-- Zalo 13/12 21:28: "thêm giúp c logo fpt ở bìa nhẻ" · logo FPT Education như bìa sách bản Nhật -->
+  <img class="logo" src="logo-fpt-edu.webp" alt="FPT Education">
+  <div class="foot">FPT大学ハノイ校 日本語学科　卒業プロジェクト・2026年</div>
+</div></div>
+<script>
+const BLOCKS = [{"t": "part", "p": 0, "num": "１", "name": "ベトナムのノンラーとチュオン村のノンラーの概要"}, {"t": "row", "p": 0, "n": 1, "go": "円錐形のノンラー", "yomi": "えんすいけいのノンラー", "imi": "Nón lá hình chóp"}, {"t": "row", "p": 0, "n": 2, "go": "ノン・バイ・トー", "yomi": "ノン・バイ・トー", "imi": "Nón bài thơ"}, {"t": "row", "p": 0, "n": 3, "go": "ノン・ラー・セン", "yomi": "ノン・ラー・セン", "imi": "Nón lá sen"}, {"t": "row", "p": 0, "n": 4, "go": "ノン・ラー・バン", "yomi": "ノン・ラー・バン", "imi": "Nón lá bàng"}, {"t": "row", "p": 0, "n": 5, "go": "ノン・グア", "yomi": "ノン・グア", "imi": "Nón ngựa"}, {"t": "row", "p": 0, "n": 6, "go": "ノン・クアイ・タオ", "yomi": "ノン・クアイ・タオ", "imi": "Nón quai thao"}, {"t": "row", "p": 0, "n": 7, "go": "ノン・バー・タム", "yomi": "ノン・バー・タム", "imi": "Nón ba tầm"}, {"t": "row", "p": 0, "n": 8, "go": "ノン・トゥン", "yomi": "ノン・トゥン", "imi": "Nón thúng"}, {"t": "row", "p": 0, "n": 9, "go": "ノン・タム・ザン", "yomi": "ノン・タム・ザン", "imi": "Nón tam giang"}, {"t": "row", "p": 0, "n": 10, "go": "ノン・チェオ・ヴァイン", "yomi": "ノン・チェオ・ヴァイン", "imi": "Nón chéo vành"}, {"t": "row", "p": 0, "n": 11, "go": "ノン・トゥー・ロー", "yomi": "ノン・トゥー・ロー", "imi": "Nón tu lờ"}, {"t": "row", "p": 0, "n": 12, "go": "絹張りのノンラー", "yomi": "きぬばりのノンラー", "imi": "Nón lụa"}, {"t": "row", "p": 0, "n": 13, "go": "両面絹張りのノンラー", "yomi": "りょうめんきぬばりのノンラー", "imi": "Nón lá hai mặt lụa"}, {"t": "row", "p": 0, "n": 14, "go": "古いヤシの葉で作られたノンラー", "yomi": "ふるいヤシのはでつくられたノンラー", "imi": "Nón lá cọ già ghép sống"}, {"t": "row", "p": 0, "n": 15, "go": "ノン・チュム", "yomi": "ノン・チュム", "imi": "Nón chùm"}, {"t": "row", "p": 0, "n": 16, "go": "ノンラー・ボー・デー", "yomi": "ノンラー・ボー・デー", "imi": "Nón lá bồ đề"}, {"t": "row", "p": 0, "n": 17, "go": "ノンラー・ソン・マイ", "yomi": "ノンラー・ソン・マイ", "imi": "Nón sơn mài"}, {"t": "row", "p": 0, "n": 18, "go": "アオザイ", "yomi": "アオザイ", "imi": "Áo dài"}, {"t": "row", "p": 0, "n": 19, "go": "アオ・トゥー・タン", "yomi": "アオ・トゥー・タン", "imi": "Áo tứ thân"}, {"t": "row", "p": 0, "n": 20, "go": "アオ・モー・バー・モー・バイ", "yomi": "アオ・モー・バー・モー・バイ", "imi": "Áo mớ ba mớ bảy"}, {"t": "row", "p": 0, "n": 21, "go": "ディン", "yomi": "ディン", "imi": "Đình"}, {"t": "row", "p": 0, "n": 22, "go": "キンマ", "yomi": "キンマ", "imi": "Trầu"}, {"t": "row", "p": 0, "n": 23, "go": "ゴックルー銅鼓", "yomi": "ゴックルーどうこ", "imi": "Trống đồng Ngọc Lũ"}, {"t": "row", "p": 0, "n": 24, "go": "ダオティン銅製容器", "yomi": "ダオティンどうせいようき", "imi": "Thạp đồng Đào Thịnh"}, {"t": "row", "p": 0, "n": 25, "go": "カオ・ヴァン・ラウ三つのノンラー劇場", "yomi": "カオ・ヴァン・ラウみっつのノンラーげきじょう", "imi": "Nhà hát ba nón lá Cao Văn Lầu"}, {"t": "part", "p": 1, "num": "２", "name": "チュオン村のノンラーの構造・材料・製作技術"}, {"t": "row", "p": 1, "n": 26, "go": "三層構造", "yomi": "さんそうこうぞう", "imi": "Cấu tạo ba lớp"}, {"t": "row", "p": 1, "n": 27, "go": "骨組み", "yomi": "ほねぐみ", "imi": "Khung xương nón"}, {"t": "row", "p": 1, "n": 28, "go": "外縁の輪", "yomi": "がいえんのわ", "imi": "Vòng cạp nón"}, {"t": "row", "p": 1, "n": 29, "go": "あごひも", "yomi": "あごひも", "imi": "Quai nón, dây giữ dưới cằm"}, {"t": "row", "p": 1, "n": 30, "go": "ラルイ", "yomi": "ラルイ", "imi": "Lá lụi"}, {"t": "row", "p": 1, "n": 31, "go": "ヌア", "yomi": "ヌア", "imi": "Nứa"}, {"t": "row", "p": 1, "n": 32, "go": "ヌアの竹ひごの輪", "yomi": "ヌアのたけひごのわ", "imi": "Vòng nứa"}, {"t": "row", "p": 1, "n": 33, "go": "モーナン", "yomi": "モーナン", "imi": "Mo nang"}, {"t": "row", "p": 1, "n": 34, "go": "ナイロン糸", "yomi": "ナイロンいと", "imi": "Sợi cước nylon"}, {"t": "row", "p": 1, "n": 35, "go": "リエック", "yomi": "リエック", "imi": "Cây liếc"}, {"t": "row", "p": 1, "n": 36, "go": "グオット", "yomi": "グオット", "imi": "Guột"}, {"t": "row", "p": 1, "n": 37, "go": "ノイ", "yomi": "ノイ", "imi": "Nhôi"}, {"t": "row", "p": 1, "n": 38, "go": "ノンラーの製作型", "yomi": "ノンラーのせいさくがた", "imi": "Khuôn làm nón"}, {"t": "row", "p": 1, "n": 39, "go": "支柱", "yomi": "しちゅう", "imi": "Thanh gọng khuôn"}, {"t": "row", "p": 1, "n": 40, "go": "切り込み", "yomi": "きりこみ", "imi": "Rãnh khấc đặt vòng"}, {"t": "row", "p": 1, "n": 41, "go": "鋳鉄製のこて", "yomi": "ちゅうてつせいのこて", "imi": "Lưỡi cày gang (dụng cụ là lá)"}, {"t": "row", "p": 1, "n": 42, "go": "夜露に当てる", "yomi": "よつゆにあてる", "imi": "Phơi sương đêm"}, {"t": "row", "p": 1, "n": 43, "go": "煙でいぶす", "yomi": "けむりでいぶす", "imi": "Hun bằng khói"}, {"t": "row", "p": 1, "n": 44, "go": "ゼー・ラー", "yomi": "ゼー・ラー", "imi": "Rẽ lá"}, {"t": "row", "p": 1, "n": 45, "go": "ラー・ラー", "yomi": "ラー・ラー", "imi": "Là lá"}, {"t": "row", "p": 1, "n": 46, "go": "ブット・ヴォン", "yomi": "ブット・ヴォン", "imi": "Bứt vòng"}, {"t": "row", "p": 1, "n": 47, "go": "クアイ・ノン", "yomi": "クアイ・ノン", "imi": "Quay nón"}, {"t": "row", "p": 1, "n": 48, "go": "ロップ・ノン", "yomi": "ロップ・ノン", "imi": "Lợp nón"}, {"t": "row", "p": 1, "n": 49, "go": "カウ・ノン", "yomi": "カウ・ノン", "imi": "Khâu nón"}, {"t": "row", "p": 1, "n": 50, "go": "タット・ノン", "yomi": "タット・ノン", "imi": "Thắt nón"}, {"t": "row", "p": 1, "n": 51, "go": "ヌック・ノン", "yomi": "ヌック・ノン", "imi": "Nức nón"}, {"t": "row", "p": 1, "n": 52, "go": "ルオン・ノイ", "yomi": "ルオン・ノイ", "imi": "Luồn nhôi"}, {"t": "row", "p": 1, "n": 53, "go": "クアン・ザウ", "yomi": "クアン・ザウ", "imi": "Quang dầu"}, {"t": "row", "p": 1, "n": 54, "go": "刺繍", "yomi": "ししゅう", "imi": "Thêu, thêu trang trí"}, {"t": "row", "p": 1, "n": 55, "go": "絵付け", "yomi": "えつけ", "imi": "Vẽ trang trí lên nón"}, {"t": "part", "p": 2, "num": "３", "name": "チュオン村のノンラーの評価と保存・継承"}, {"t": "row", "p": 2, "n": 56, "go": "団体商標", "yomi": "だんたいしょうひょう", "imi": "Nhãn hiệu tập thể"}, {"t": "row", "p": 2, "n": 57, "go": "OCOP（一村一品運動）", "yomi": "オーコップ（いっそんいっぴんうんどう）", "imi": "Chương trình Mỗi xã một sản phẩm (OCOP)"}, {"t": "row", "p": 2, "n": 58, "go": "仲買人", "yomi": "なかがいにん", "imi": "Thương lái, người thu mua trung gian"}, {"t": "row", "p": 2, "n": 59, "go": "定期市", "yomi": "ていきいち", "imi": "Chợ phiên, chợ định kỳ"}, {"t": "row", "p": 2, "n": 60, "go": "文化遺産", "yomi": "ぶんかいさん", "imi": "Di sản văn hóa"}, {"t": "row", "p": 2, "n": 61, "go": "後継者不足", "yomi": "こうけいしゃぶそく", "imi": "Thiếu người kế nghiệp"}, {"t": "row", "p": 2, "n": 62, "go": "SEA Games", "yomi": "シーゲームズ", "imi": "Đại hội Thể thao Đông Nam Á"}, {"t": "row", "p": 2, "n": 63, "go": "APEC", "yomi": "エーペック", "imi": "Diễn đàn Hợp tác Kinh tế châu Á - Thái Bình Dương"}];
+const ACC = ["#5f7350", "#94532f", "#346464"], TINT = ["#e3e8d8", "#f1dccd", "#d9e6e3"];
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'})[c]);
+let pages = 0, content = null, odd = 0; // số trang của phần bảng (bìa không đánh số)
+function newPage() {
+  pages++;
+  const p = document.createElement('div');
+  p.className = 'page';
+  p.innerHTML = `<div class="frame"></div><img class="tre l" src="../../../public/assets/book/paper/tre.svg" alt=""><img class="tre r" src="../../../public/assets/book/paper/tre.svg" alt=""><div class="content"></div><div class="folio">${pages}</div>`;
+  document.body.appendChild(p);
+  content = p.querySelector('.content');
+}
+const vars = (p) => `--acc:${ACC[p]};--tint:${TINT[p]}`;
+const th = (p) => `<div class="row th" style="${vars(p)}"><div class="n">順番</div><div>語彙</div><div>読み方</div><div>意味</div></div>`;
+const html = (b) => b.t === 'part'
+  ? `<div class="part" style="${vars(b.p)}"><span class="num">パート${esc(b.num)}</span><span class="name">${esc(b.name)}</span></div>` + th(b.p)
+  : `<div class="row${odd++ % 2 ? ' odd' : ''}"><div class="n">${b.n}</div><div class="go">${esc(b.go)}</div><div class="yomi">${esc(b.yomi)}</div><div class="imi">${esc(b.imi)}</div></div>`;
+const over = () => content.scrollHeight > content.clientHeight + 0.5;
+function add(markup) { const t = document.createElement('div'); t.innerHTML = markup; const nodes = [...t.childNodes]; nodes.forEach((n) => content.appendChild(n)); return nodes; }
+document.fonts.ready.then(() => {
+  newPage();
+  add('<header><h1>用語集</h1><div class="rule"></div></header>');
+  BLOCKS.forEach((b, i) => {
+    if (b.t === 'part') odd = 0;
+    const save = odd;
+    // tiêu đề パート không đứng lẻ cuối trang: đặt cùng dòng đầu của nó
+    let nodes = add(html(b));
+    if (b.t === 'part' && BLOCKS[i + 1]) nodes = nodes.concat(add(html(BLOCKS[i + 1])));
+    if (over()) {
+      nodes.forEach((n) => n.remove());
+      odd = save;
+      newPage();
+      if (b.t === 'row') add(th(b.p));
+      nodes = add(html(b));
+      if (b.t === 'part' && BLOCKS[i + 1]) add(html(BLOCKS[i + 1]));
+    }
+    if (b.t === 'part') BLOCKS[i + 1].done = true;
+  });
+  document.body.dataset.pages = pages;
+});
+// dòng đầu của mỗi パート đã đặt cùng tiêu đề: bỏ qua ở lượt sau
+BLOCKS.forEach = function (fn) { for (let i = 0; i < this.length; i++) if (!this[i].done) fn(this[i], i) };
+</script>
+</body></html>

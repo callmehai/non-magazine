@@ -2,8 +2,10 @@
 thêm bên cạnh … cây tre"; anh Hải hỏi "tức là em sửa PDF sao cho đồng bộ màu đúng ko ạ" → nhóm: "chính xác rồi").
 Chữ lấy nguyên văn từ 用語集.pdf của nhóm (pdftotext -bbox → yougo.json; chỉ tách lại "SEA Games" bị dính chữ).
   /usr/local/bin/python3 scripts/book/covers/make_yougo.py   → scripts/book/covers/yougo.html (tự chia trang A4 bằng JS)
-  Chrome --headless=new --no-pdf-header-footer --virtual-time-budget=20000 --print-to-pdf=out.pdf file://…/yougo.html"""
-import json, pathlib, html
+  Chrome --headless=new --no-pdf-header-footer --virtual-time-budget=20000 --print-to-pdf=out.pdf file://…/yougo.html
+  make_yougo.py cot   → yougo-cot.html: bản có đường kẻ chia cột (anh Hải 13/12: "t vẫn muốn chia cột")"""
+import json, pathlib, html, sys
+COT = 'cot' in sys.argv[1:]
 HERE = pathlib.Path(__file__).resolve().parent
 d = json.load(open(HERE / 'yougo.json'))
 ACC = ['#5f7350', '#94532f', '#346464']   # màu chương 1, 2, 3 của sách (build.mjs ACC)
@@ -32,6 +34,13 @@ for sel, body in re.findall(r'([^{}]+)\{([^{}]*)\}', cv_css):
         continue
     rules.append(','.join(x.strip() if x.strip().startswith('#c') else '#c ' + x.strip() for x in sel.split(',')) + ' {' + body + '}')
 cover_css = '\n  '.join(rules) + '\n  #c { margin: 0; zoom: calc(793.7 / 600); }'
+COT_CSS = '''/* đường kẻ chia cột: ô giãn hết chiều cao hàng để vạch chạy liền từ trên xuống */
+  .row { align-items: stretch; }
+  .row > div { display: flex; align-items: center; }
+  .row > div + div { border-left: .5pt solid #d9c9a8; }
+  .th > div { justify-content: center; }
+  .th > div + div { border-left-color: rgb(251 244 230 / .45); }
+  .n { justify-content: center; }''' if COT else ''
 page = f'''<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><title>用語集</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Noto+Serif+JP:wght@400;500&family=Lora:wght@400;500&family=Playfair+Display:wght@400;500&display=swap">
@@ -65,6 +74,9 @@ page = f'''<!doctype html>
   .go {{ font-weight: 500; color: #3b2a1c; }}
   .yomi {{ color: #5d4c3c; }}
   .imi {{ font-family: 'Lora', 'Noto Serif JP', serif; color: #3b2a1c; }}
+  /* Zalo nhóm 13/12 21:27 (ảnh hàng 順番 語彙 読み方 意味): "căn giữa các chữ này" · "cả 3 part nhả" */
+  .th > div {{ text-align: center; }}
+  {COT_CSS}
   {cover_css}
 </style></head><body>
 <div class="page">{cv_div}</div>
@@ -113,5 +125,5 @@ document.fonts.ready.then(() => {{
 BLOCKS.forEach = function (fn) {{ for (let i = 0; i < this.length; i++) if (!this[i].done) fn(this[i], i) }};
 </script>
 </body></html>'''
-(HERE / 'yougo.html').write_text(page)
+(HERE / ('yougo-cot.html' if COT else 'yougo.html')).write_text(page)
 print('blocks', len(blocks))
