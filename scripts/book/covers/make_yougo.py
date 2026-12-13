@@ -40,7 +40,11 @@ COT_CSS = '''/* đường kẻ chia cột: ô giãn hết chiều cao hàng đ�
   .row > div + div { border-left: .5pt solid #d9c9a8; }
   .th > div { justify-content: center; }
   .th > div + div { border-left-color: rgb(251 244 230 / .45); }
-  .n { justify-content: center; }''' if COT else ''
+  .n { justify-content: center; }
+  /* anh Hải 13/12: "bản D ko có viền bo ngoài của table à" → khung ngoài cho từng khúc bảng (mỗi part, mỗi trang) */
+  .row { border-left: .7pt solid #c9ad74; border-right: .7pt solid #c9ad74; }
+  .row:last-child, .row:has(+ .part) { border-bottom: .7pt solid #c9ad74; border-radius: 0 0 1mm 1mm; }
+  .th { border-left-color: var(--acc); border-right-color: var(--acc); }''' if COT else ''
 page = f'''<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><title>用語集</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Noto+Serif+JP:wght@400;500&family=Lora:wght@400;500&family=Playfair+Display:wght@400;500&display=swap">

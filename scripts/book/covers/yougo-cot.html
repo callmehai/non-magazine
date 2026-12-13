@@ -40,6 +40,10 @@
   .th > div { justify-content: center; }
   .th > div + div { border-left-color: rgb(251 244 230 / .45); }
   .n { justify-content: center; }
+  /* anh Hải 13/12: "bản D ko có viền bo ngoài của table à" → khung ngoài cho từng khúc bảng (mỗi part, mỗi trang) */
+  .row { border-left: .7pt solid #c9ad74; border-right: .7pt solid #c9ad74; }
+  .row:last-child, .row:has(+ .part) { border-bottom: .7pt solid #c9ad74; border-radius: 0 0 1mm 1mm; }
+  .th { border-left-color: var(--acc); border-right-color: var(--acc); }
   #c { position: relative; width: 600px; height: 848px; overflow: hidden; margin: 20px;
        background: #f7f0e1 url(../../../public/assets/book/paper/giay.webp) center / cover; font-family: 'Noto Serif JP', serif; color: #2b2118; }
   #c .frame { position: absolute; inset: 22px; border: 1.2px solid #c4a467; }
